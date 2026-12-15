@@ -408,4 +408,722 @@
       line-height: 1.2;
     }
 
-    .btn-dialogo-tool:
+    .btn-dialogo-tool:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-cerrar-dialogo {
+      background: rgba(239, 68, 68, 0.22);
+      color: #FECACA;
+      border: 1px solid rgba(248, 113, 113, 0.5);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+
+    .btn-cerrar-dialogo:hover {
+      background: #DC2626;
+      color: var(--blanco);
+    }
+
+    .dialogo-body {
+      padding: 18px;
+      overflow-y: auto;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .carrusel-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      flex: 1 1 auto;
+    }
+
+    .carrusel-pista {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      gap: 14px;
+      border-radius: 14px;
+      scrollbar-width: thin;
+      width: 100%;
+    }
+
+    .carrusel-slide {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      background: #F8FAFC;
+      border: 1px solid var(--borde);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .zoom-viewport {
+      width: 100%;
+      max-height: 430px;
+      overflow: auto;
+      border-radius: 10px;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      padding: 6px;
+    }
+
+    dialog.dialogo-productos.pantalla-completa .zoom-viewport {
+      max-height: calc(100vh - 210px);
+    }
+
+    .carrusel-slide img {
+      max-width: 100%;
+      max-height: 410px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+      transform-origin: center center;
+      transition: transform 0.16s ease;
+      cursor: zoom-in;
+    }
+
+    dialog.dialogo-productos.pantalla-completa .carrusel-slide img {
+      max-height: calc(100vh - 230px);
+    }
+
+    .carrusel-slide img.con-zoom {
+      cursor: zoom-out;
+    }
+
+    .slide-caption {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--azul-oscuro);
+    }
+
+    .carrusel-controles {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .carrusel-flechas,
+    .zoom-controles {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-flecha {
+      background: var(--azul-oscuro);
+      color: var(--blanco);
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .btn-flecha:hover {
+      background: var(--azul-medio);
+    }
+
+    .btn-zoom {
+      background: #E2E8F0;
+      color: var(--azul-oscuro);
+      border: 0;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.86rem;
+    }
+
+    .btn-zoom:hover {
+      background: #CBD5E1;
+    }
+
+    .zoom-porcentaje {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      min-width: 44px;
+      text-align: center;
+    }
+
+    .carrusel-indicadores {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .punto-slide {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: 0;
+      background: #CBD5E1;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .punto-slide.activo {
+      background: var(--dorado);
+      width: 22px;
+    }
+
+    footer {
+      background: var(--azul-oscuro);
+      color: var(--blanco);
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+    }
+
+    /* =====================================================================
+       AUTOAJUSTE PARA CELULAR (pantallas hasta 640px)
+       ===================================================================== */
+    @media (max-width: 640px) {
+      header {
+        padding: 12px 14px;
+      }
+
+      .nav {
+        gap: 10px;
+      }
+
+      .brand {
+        font-size: 1.08rem;
+      }
+
+      .brand-logo {
+        width: 34px;
+        height: 34px;
+      }
+
+      .nav-links {
+        width: 100%;
+        gap: 8px;
+        justify-content: flex-start;
+      }
+
+      .nav-links a {
+        font-size: 0.84rem;
+        padding: 4px 6px;
+      }
+
+      .nav-links a.btn-nav-login {
+        padding: 5px 11px;
+        font-size: 0.84rem;
+      }
+
+      .contenedor {
+        margin: 16px auto;
+        padding: 0 12px;
+      }
+
+      .hero {
+        padding: 22px 16px;
+        border-radius: 16px;
+        margin-bottom: 16px;
+      }
+
+      .hero p {
+        font-size: 0.95rem;
+      }
+
+      .hero-acciones {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .hero-acciones .btn,
+      .subcard .btn,
+      .productos-banner .btn {
+        width: 100%;
+      }
+
+      .card {
+        padding: 18px 14px;
+        border-radius: 14px;
+        margin-bottom: 16px;
+      }
+
+      h2 {
+        font-size: 1.22rem;
+      }
+
+      .grid-2,
+      .grid-3,
+      .flujo-linea {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .subcard {
+        padding: 15px;
+      }
+
+      .tabs {
+        gap: 8px;
+      }
+
+      .tab-btn {
+        flex: 1 1 auto;
+        text-align: center;
+        padding: 8px 12px;
+        font-size: 0.86rem;
+      }
+
+      .productos-banner {
+        padding: 15px;
+        gap: 12px;
+      }
+
+      .dialogo-body {
+        padding: 12px;
+      }
+
+      .carrusel-slide {
+        padding: 10px;
+      }
+
+      .zoom-viewport,
+      .carrusel-slide img {
+        max-height: 260px;
+      }
+
+      .carrusel-controles {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <img src="logo.png" alt="Logo EscuelApp" class="brand-logo" />
+        <span>EscuelApp</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#familias">Estudiantes y Padres</a>
+        <a href="#direccion">Dirección Escolar</a>
+        <a href="#descargas">Descargas</a>
+        <a href="#guias">Guías y Videos</a>
+        <a href="https://escuela-en-casa-91940.web.app" class="btn-nav-login">Iniciar Sesión</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="hero">
+      <span class="hero-tag">Comunidad escolar conectada</span>
+      <h1>Tu día a día escolar más claro, cerca y ordenado</h1>
+      <p>
+        Un espacio pensado para estudiantes y padres al día, y para que la dirección del centro coordine clases, asistencia y boletines sin complicaciones.
+      </p>
+      <div class="hero-acciones">
+        <a class="btn btn-dorado" href="#descargas">Descargar EscuelApp</a>
+        <a class="btn btn-blanco" href="#familias">Ver cómo ayuda a estudiantes y padres</a>
+      </div>
+    </section>
+
+    <section id="familias" class="card">
+      <h2>Para Estudiantes y Padres</h2>
+      <p class="muted">Todo lo importante de la vida escolar en un solo lugar, claro y fácil de consultar.</p>
+
+      <div class="tabs">
+        <button class="tab-btn activa" type="button" data-perfil="perfil-estudiante">Soy Estudiante</button>
+        <button class="tab-btn" type="button" data-perfil="perfil-padre">Soy Padre / Tutor</button>
+      </div>
+
+      <div id="perfil-estudiante" class="tab-panel activa subcard">
+        <h3>Lo que tienes a la mano cada día</h3>
+        <p class="muted">
+          Revisa tu horario de clases, mira tus asignaciones pendientes, consulta tus calificaciones y lleva el control de tu asistencia sin perderte ningún detalle.
+        </p>
+      </div>
+
+      <div id="perfil-padre" class="tab-panel subcard">
+        <h3>Acompaña el avance de tus hijos</h3>
+        <p class="muted">
+          Mantente al tanto de la asistencia diaria, revisa calificaciones y progreso escolar, y ten acceso rápido a la información académica cuando la necesites.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="subcard">
+          <h3>Horarios y Clases</h3>
+          <p class="muted">Consulta qué toca hoy, en qué sección o curso y mantén la rutina organizada.</p>
+        </div>
+        <div class="subcard">
+          <h3>Tareas y Calificaciones</h3>
+          <p class="muted">Sigue asignaciones y notas por periodo para saber cómo vas en cada materia.</p>
+        </div>
+        <div class="subcard">
+          <h3>Asistencia al Día</h3>
+          <p class="muted">Claridad sobre la asistencia diaria para estudiantes y tranquilidad para las familias.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="direccion" class="card">
+      <h2>Logística para la Dirección Escolar</h2>
+      <p class="muted">Cómo fluye la operación de la escuela desde dirección hasta el aula y las familias.</p>
+
+      <div class="flujo-linea">
+        <div class="subcard">
+          <span class="paso-num">1</span>
+          <h3>Organización del Centro</h3>
+          <p class="muted">Configuración de datos de la escuela, años académicos, cursos, secciones y asignación de docentes.</p>
+        </div>
+        <div class="subcard">
+          <span class="paso-num">2</span>
+          <h3>Rutina en el Aula</h3>
+          <p class="muted">Los profesores pasan lista diaria y registran calificaciones por periodo dentro de su sección asignada.</p>
+        </div>
+        <div class="subcard">
+          <span class="paso-num">3</span>
+          <h3>Seguimiento Directivo</h3>
+          <p class="muted">La dirección revisa asistencia, avances académicos y el cumplimiento de los registros escolares.</p>
+        </div>
+        <div class="subcard">
+          <span class="paso-num">4</span>
+          <h3>Boletines y Planes</h3>
+          <p class="muted">Emisión de boletines en PDF listos para entregar y gestión ordenada de planes y accesos del centro.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="descargas" class="card">
+      <h2>Descargas</h2>
+      <p class="muted">Instala EscuelApp en tu teléfono Android o en el equipo de escritorio del centro.</p>
+      <div class="grid-2">
+        <div class="subcard">
+          <h3>Android (APK — Última versión)</h3>
+          <p class="muted">Ideal para estudiantes, padres, docentes y consultas rápidas desde el celular.</p>
+          <a class="btn btn-dorado" href="https://github.com/Felixsandoval29/EscuelApp-Releases/releases/latest/download/app-release.apk">
+            Descargar para Android
+          </a>
+        </div>
+
+        <div class="subcard">
+          <h3>Escritorio Windows (.exe — v1.0.9)</h3>
+          <p class="muted">Pensado para el trabajo administrativo y de dirección en pantalla grande.</p>
+          <a class="btn btn-azul" href="https://felixsandoval29.github.io/escuelapp-web/EscuelApp_Setup_v1_0_9.exe" download>
+            Instalador Windows (.exe)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="guias" class="card">
+      <h2>Guías y Videos</h2>
+      <div class="tabs">
+        <button class="tab-btn activa" type="button" data-vista="vista-pasos">Cómo empezar</button>
+        <button class="tab-btn" type="button" data-vista="vista-video">Video de presentación</button>
+      </div>
+
+      <div id="vista-pasos" class="tab-panel activa subcard">
+        <h3>En 3 pasos sencillos</h3>
+        <p class="muted">1. Descarga la aplicación en tu celular o equipo. 2. Ábrela e ingresa con tu usuario, PIN o correo asignado. 3. Explora tu horario, asistencia, calificaciones o panel de dirección.</p>
+      </div>
+
+      <div id="vista-video" class="tab-panel subcard">
+        <h3>Video tutorial</h3>
+        <p class="muted">Cuando tengas tu video en YouTube, cambia <strong>ID_DEL_VIDEO</strong> por el ID real.</p>
+        <div class="video-box">
+          <iframe src="https://www.youtube.com/embed/ID_DEL_VIDEO" title="Video EscuelApp" allowfullscreen></iframe>
+        </div>
+      </div>
+
+      <!-- Parte final de Guías: Conoce más nuestros productos -->
+      <div class="productos-banner">
+        <div>
+          <h3>Conoce más nuestros productos</h3>
+          <p class="muted">Explora vistas y detalles de nuestras soluciones y recursos visuales.</p>
+        </div>
+        <button type="button" id="btn-abrir-productos" class="btn btn-dorado">
+          Ver galería de productos
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Diálogo deslizable de productos con pantalla completa, zoom y cerrar -->
+  <dialog id="dialogo-productos" class="dialogo-productos" aria-labelledby="titulo-dialogo-productos">
+    <div class="dialogo-header">
+      <h3 id="titulo-dialogo-productos">Conoce más nuestros productos</h3>
+      <div class="dialogo-acciones-top">
+        <button type="button" id="btn-pantalla-completa" class="btn-dialogo-tool">Pantalla completa</button>
+        <button type="button" id="btn-cerrar-productos" class="btn-cerrar-dialogo" aria-label="Cerrar vista previa">Cerrar &times;</button>
+      </div>
+    </div>
+    <div class="dialogo-body">
+      <div class="carrusel-wrapper">
+        <div id="carrusel-pista" class="carrusel-pista"></div>
+      </div>
+      <div class="carrusel-controles">
+        <div class="carrusel-flechas">
+          <button type="button" id="btn-prev-slide" class="btn-flecha">&larr; Anterior</button>
+          <button type="button" id="btn-next-slide" class="btn-flecha">Siguiente &rarr;</button>
+        </div>
+        <div class="zoom-controles">
+          <button type="button" id="btn-zoom-out" class="btn-zoom" title="Alejar">-</button>
+          <span id="zoom-label" class="zoom-porcentaje">100%</span>
+          <button type="button" id="btn-zoom-in" class="btn-zoom" title="Acercar">+</button>
+          <button type="button" id="btn-zoom-reset" class="btn-zoom" title="Restablecer zoom">1x</button>
+        </div>
+        <div id="carrusel-indicadores" class="carrusel-indicadores"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <footer>
+    EscuelApp — Conectando estudiantes, familias y dirección escolar
+  </footer>
+
+  <script>
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    if (window.location.hash) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    window.addEventListener('load', () => {
+      window.scrollTo(0, 0);
+    });
+
+    document.querySelectorAll('.tab-btn[data-perfil]').forEach((boton) => {
+      boton.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn[data-perfil]').forEach((b) => b.classList.remove('activa'));
+        document.querySelectorAll('[id^="perfil-"]').forEach((p) => p.classList.remove('activa'));
+        boton.classList.add('activa');
+        document.getElementById(boton.dataset.perfil).classList.add('activa');
+      });
+    });
+
+    document.querySelectorAll('.tab-btn[data-vista]').forEach((boton) => {
+      boton.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn[data-vista]').forEach((b) => b.classList.remove('activa'));
+        document.querySelectorAll('[id^="vista-"]').forEach((p) => p.classList.remove('activa'));
+        boton.classList.add('activa');
+        document.getElementById(boton.dataset.vista).classList.add('activa');
+      });
+    });
+
+    const IMAGENES_PRODUCTOS = [
+      { src: "imagen001.jpeg", titulo: "Producto 1" },
+      { src: "imagen002.jpeg", titulo: "Producto 2" },
+      { src: "imagen003.jpeg", titulo: "Producto 3" },
+      { src: "imagen004.jpeg", titulo: "Producto 4" },
+      { src: "imagen005.jpeg", titulo: "Producto 5" },
+      { src: "imagen006.jpeg", titulo: "Producto 6" },
+      { src: "imagen007.jpeg", titulo: "Producto 7" },
+      { src: "imagen008.jpeg", titulo: "Producto 8" },
+      { src: "imagen009.jpeg", titulo: "Producto 9" },
+      { src: "imagen010.jpeg", titulo: "Producto 10" }
+    ];
+
+    const dialogoProductos = document.getElementById('dialogo-productos');
+    const btnAbrirProductos = document.getElementById('btn-abrir-productos');
+    const btnCerrarProductos = document.getElementById('btn-cerrar-productos');
+    const btnPantallaCompleta = document.getElementById('btn-pantalla-completa');
+    const pista = document.getElementById('carrusel-pista');
+    const indicadores = document.getElementById('carrusel-indicadores');
+    const btnPrev = document.getElementById('btn-prev-slide');
+    const btnNext = document.getElementById('btn-next-slide');
+    const btnZoomIn = document.getElementById('btn-zoom-in');
+    const btnZoomOut = document.getElementById('btn-zoom-out');
+    const btnZoomReset = document.getElementById('btn-zoom-reset');
+    const zoomLabel = document.getElementById('zoom-label');
+
+    let indiceActual = 0;
+    let nivelZoom = 1;
+
+    function aplicarZoom() {
+      zoomLabel.textContent = `${Math.round(nivelZoom * 100)}%`;
+      document.querySelectorAll('.carrusel-slide img').forEach((img) => {
+        img.style.transform = `scale(${nivelZoom})`;
+        img.classList.toggle('con-zoom', nivelZoom > 1);
+      });
+    }
+
+    function cambiarZoom(delta) {
+      nivelZoom = Math.min(3, Math.max(1, Number((nivelZoom + delta).toFixed(2))));
+      aplicarZoom();
+    }
+
+    function resetearZoom() {
+      nivelZoom = 1;
+      aplicarZoom();
+    }
+
+    function actualizarEstadoPantallaCompleta() {
+      const esCompleta =
+        dialogoProductos.classList.contains('pantalla-completa') ||
+        Boolean(document.fullscreenElement);
+      btnPantallaCompleta.textContent = esCompleta ? 'Salir pantalla completa' : 'Pantalla completa';
+    }
+
+    async function alternarPantallaCompleta() {
+      const seraCompleta = !dialogoProductos.classList.contains('pantalla-completa');
+      dialogoProductos.classList.toggle('pantalla-completa', seraCompleta);
+
+      try {
+        if (seraCompleta && dialogoProductos.requestFullscreen && !document.fullscreenElement) {
+          await dialogoProductos.requestFullscreen();
+        } else if (!seraCompleta && document.fullscreenElement && document.exitFullscreen) {
+          await document.exitFullscreen();
+        }
+      } catch (_) {}
+      actualizarEstadoPantallaCompleta();
+    }
+
+    function renderizarCarrusel() {
+      pista.innerHTML = '';
+      indicadores.innerHTML = '';
+
+      IMAGENES_PRODUCTOS.forEach((item, idx) => {
+        const slide = document.createElement('div');
+        slide.className = 'carrusel-slide';
+
+        const viewport = document.createElement('div');
+        viewport.className = 'zoom-viewport';
+
+        const img = document.createElement('img');
+        img.src = item.src;
+        img.alt = item.titulo;
+        img.loading = 'lazy';
+        img.addEventListener('click', () => {
+          if (nivelZoom === 1) {
+            cambiarZoom(0.5);
+          } else {
+            resetearZoom();
+          }
+        });
+        viewport.addEventListener('wheel', (e) => {
+          if (e.ctrlKey || Math.abs(e.deltaY) > 0) {
+            e.preventDefault();
+            cambiarZoom(e.deltaY < 0 ? 0.25 : -0.25);
+          }
+        }, { passive: false });
+
+        viewport.appendChild(img);
+
+        const caption = document.createElement('p');
+        caption.className = 'slide-caption';
+        caption.textContent = item.titulo;
+
+        slide.appendChild(viewport);
+        slide.appendChild(caption);
+        pista.appendChild(slide);
+
+        const punto = document.createElement('button');
+        punto.type = 'button';
+        punto.className = 'punto-slide' + (idx === 0 ? ' activo' : '');
+        punto.setAttribute('aria-label', `Ir a imagen ${idx + 1}`);
+        punto.addEventListener('click', () => irASlide(idx));
+        indicadores.appendChild(punto);
+      });
+
+      aplicarZoom();
+    }
+
+    function actualizarPuntos(idx) {
+      indiceActual = idx;
+      document.querySelectorAll('.punto-slide').forEach((p, i) => {
+        p.classList.toggle('activo', i === idx);
+      });
+    }
+
+    function irASlide(idx) {
+      const total = IMAGENES_PRODUCTOS.length;
+      if (!total) return;
+      const destino = ((idx % total) + total) % total;
+      resetearZoom();
+      pista.scrollTo({
+        left: destino * pista.clientWidth,
+        behavior: 'smooth'
+      });
+      actualizarPuntos(destino);
+    }
+
+    pista.addEventListener('scroll', () => {
+      if (!pista.clientWidth) return;
+      const nuevoIdx = Math.round(pista.scrollLeft / pista.clientWidth);
+      if (nuevoIdx !== indiceActual && nuevoIdx >= 0 && nuevoIdx < IMAGENES_PRODUCTOS.length) {
+        resetearZoom();
+        actualizarPuntos(nuevoIdx);
+      }
+    });
+
+    btnPrev.addEventListener('click', () => irASlide(indiceActual - 1));
+    btnNext.addEventListener('click', () => irASlide(indiceActual + 1));
+    btnZoomIn.addEventListener('click', () => cambiarZoom(0.25));
+    btnZoomOut.addEventListener('click', () => cambiarZoom(-0.25));
+    btnZoomReset.addEventListener('click', resetearZoom);
+    btnPantallaCompleta.addEventListener('click', alternarPantallaCompleta);
+    document.addEventListener('fullscreenchange', actualizarEstadoPantallaCompleta);
+
+    btnAbrirProductos.addEventListener('click', () => {
+      renderizarCarrusel();
+      indiceActual = 0;
+      resetearZoom();
+      if (typeof dialogoProductos.showModal === 'function') {
+        dialogoProductos.showModal();
+      } else {
+        dialogoProductos.setAttribute('open', '');
+      }
+      pista.scrollLeft = 0;
+    });
+
+    async function cerrarVistaPrevia() {
+      dialogoProductos.classList.remove('pantalla-completa');
+      if (document.fullscreenElement && document.exitFullscreen) {
+        try { await document.exitFullscreen(); } catch (_) {}
+      }
+      actualizarEstadoPantallaCompleta();
+      if (typeof dialogoProductos.close === 'function') {
+        dialogoProductos.close();
+      } else {
+        dialogoProductos.removeAttribute('open');
+      }
+    }
+
+    btnCerrarProductos.addEventListener('click', cerrarVistaPrevia);
+
+    dialogoProductos.addEventListener('click', (e) => {
+      if (e.target === dialogoProductos) {
+        cerrarVistaPrevia();
+      }
+    });
+
+    dialogoProductos.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      cerrarVistaPrevia();
+    });
+  </script>
+</body>
+</html>
