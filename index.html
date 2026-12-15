@@ -10,6 +10,7 @@
       --azul-medio: #134074;
       --dorado: #C69214;
       --dorado-claro: #FEF3C7;
+      --verde: #22C55E;
       --fondo: #F4F7FB;
       --blanco: #FFFFFF;
       --texto: #1E293B;
@@ -86,6 +87,7 @@
 
     .nav-links {
       display: flex;
+      align-items: center;
       gap: 18px;
       flex-wrap: wrap;
     }
@@ -97,6 +99,25 @@
     }
 
     .nav-links a:hover { color: var(--dorado); }
+
+    /* Botón verde con contorno verde en la barra superior */
+    .nav-links a.btn-nav-login {
+      color: #86EFAC;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1.5px solid var(--verde);
+      padding: 5px 13px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      line-height: 1.3;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a.btn-nav-login:hover {
+      background: #16A34A;
+      border-color: #16A34A;
+      color: var(--blanco);
+    }
 
     .contenedor {
       max-width: 1120px;
@@ -305,6 +326,7 @@
         <a href="#direccion">Dirección Escolar</a>
         <a href="#descargas">Descargas</a>
         <a href="#guias">Guías y Videos</a>
+        <a href="https://escuela-en-casa-91940.web.app" class="btn-nav-login">Iniciar Sesión</a>
       </nav>
     </div>
   </header>
