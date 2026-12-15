@@ -223,6 +223,8 @@
       text-decoration: none;
       font-size: 0.95rem;
       margin-top: 10px;
+      border: 0;
+      cursor: pointer;
     }
 
     .hero-acciones .btn {
@@ -308,6 +310,172 @@
       width: 100%;
       height: 100%;
       border: 0;
+    }
+
+    /* Bloque "Conoce más nuestros productos" al final de Guías */
+    .productos-banner {
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      border: 1px solid #CBD5E1;
+      background: linear-gradient(120deg, rgba(11, 37, 69, 0.04) 0%, rgba(198, 146, 20, 0.10) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .productos-banner .btn {
+      margin-top: 0;
+    }
+
+    /* Diálogo / Modal deslizable de productos */
+    dialog.dialogo-productos {
+      margin: auto;
+      width: min(760px, 94vw);
+      max-height: 90vh;
+      border: 1px solid var(--borde);
+      border-radius: 18px;
+      padding: 0;
+      background: var(--blanco);
+      color: var(--texto);
+      box-shadow: 0 24px 60px rgba(11, 37, 69, 0.35);
+      overflow: hidden;
+    }
+
+    dialog.dialogo-productos::backdrop {
+      background: rgba(11, 37, 69, 0.68);
+      backdrop-filter: blur(2px);
+    }
+
+    .dialogo-header {
+      background: var(--azul-oscuro);
+      color: var(--blanco);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dialogo-header h3 {
+      color: var(--blanco);
+      margin: 0;
+      font-size: 1.12rem;
+    }
+
+    .btn-cerrar-dialogo {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--blanco);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .btn-cerrar-dialogo:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .dialogo-body {
+      padding: 20px;
+    }
+
+    .carrusel-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .carrusel-pista {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      gap: 14px;
+      border-radius: 14px;
+      scrollbar-width: thin;
+      width: 100%;
+    }
+
+    .carrusel-slide {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      background: #F8FAFC;
+      border: 1px solid var(--borde);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .carrusel-slide img {
+      width: 100%;
+      max-height: 390px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #FFFFFF;
+      display: block;
+      margin: 0 auto 10px;
+    }
+
+    .slide-caption {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--azul-oscuro);
+    }
+
+    .carrusel-controles {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .carrusel-flechas {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-flecha {
+      background: var(--azul-oscuro);
+      color: var(--blanco);
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn-flecha:hover {
+      background: var(--azul-medio);
+    }
+
+    .carrusel-indicadores {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .punto-slide {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: 0;
+      background: #CBD5E1;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .punto-slide.activo {
+      background: var(--dorado);
+      width: 22px;
     }
 
     footer {
@@ -457,8 +625,39 @@
           <iframe src="https://www.youtube.com/embed/ID_DEL_VIDEO" title="Video EscuelApp" allowfullscreen></iframe>
         </div>
       </div>
+
+      <!-- Parte final de Guías: Conoce más nuestros productos -->
+      <div class="productos-banner">
+        <div>
+          <h3>Conoce más nuestros productos</h3>
+          <p class="muted">Explora vistas y detalles de nuestras soluciones y recursos visuales.</p>
+        </div>
+        <button type="button" id="btn-abrir-productos" class="btn btn-dorado">
+          Ver galería de productos
+        </button>
+      </div>
     </section>
   </main>
+
+  <!-- Diálogo deslizable de productos -->
+  <dialog id="dialogo-productos" class="dialogo-productos" aria-labelledby="titulo-dialogo-productos">
+    <div class="dialogo-header">
+      <h3 id="titulo-dialogo-productos">Conoce más nuestros productos</h3>
+      <button type="button" id="btn-cerrar-productos" class="btn-cerrar-dialogo" aria-label="Cerrar">&times;</button>
+    </div>
+    <div class="dialogo-body">
+      <div class="carrusel-wrapper">
+        <div id="carrusel-pista" class="carrusel-pista"></div>
+      </div>
+      <div class="carrusel-controles">
+        <div class="carrusel-flechas">
+          <button type="button" id="btn-prev-slide" class="btn-flecha">&larr; Anterior</button>
+          <button type="button" id="btn-next-slide" class="btn-flecha">Siguiente &rarr;</button>
+        </div>
+        <div id="carrusel-indicadores" class="carrusel-indicadores"></div>
+      </div>
+    </div>
+  </dialog>
 
   <footer>
     EscuelApp — Conectando estudiantes, familias y dirección escolar
@@ -491,6 +690,113 @@
         boton.classList.add('activa');
         document.getElementById(boton.dataset.vista).classList.add('activa');
       });
+    });
+
+    const IMAGENES_PRODUCTOS = [
+      { src: "imagen001.jpeg", titulo: "Producto 1" },
+      { src: "imagen002.jpeg", titulo: "Producto 2" },
+      { src: "imagen003.jpeg", titulo: "Producto 3" },
+      { src: "imagen004.jpeg", titulo: "Producto 4" },
+      { src: "imagen005.jpeg", titulo: "Producto 5" },
+      { src: "imagen006.jpeg", titulo: "Producto 6" },
+      { src: "imagen007.jpeg", titulo: "Producto 7" },
+      { src: "imagen008.jpeg", titulo: "Producto 8" },
+      { src: "imagen009.jpeg", titulo: "Producto 9" },
+      { src: "imagen010.jpeg", titulo: "Producto 10" }
+    ];
+
+    const dialogoProductos = document.getElementById('dialogo-productos');
+    const btnAbrirProductos = document.getElementById('btn-abrir-productos');
+    const btnCerrarProductos = document.getElementById('btn-cerrar-productos');
+    const pista = document.getElementById('carrusel-pista');
+    const indicadores = document.getElementById('carrusel-indicadores');
+    const btnPrev = document.getElementById('btn-prev-slide');
+    const btnNext = document.getElementById('btn-next-slide');
+
+    let indiceActual = 0;
+
+    function renderizarCarrusel() {
+      pista.innerHTML = '';
+      indicadores.innerHTML = '';
+
+      IMAGENES_PRODUCTOS.forEach((item, idx) => {
+        const slide = document.createElement('div');
+        slide.className = 'carrusel-slide';
+
+        const img = document.createElement('img');
+        img.src = item.src;
+        img.alt = item.titulo;
+        img.loading = 'lazy';
+
+        const caption = document.createElement('p');
+        caption.className = 'slide-caption';
+        caption.textContent = item.titulo;
+
+        slide.appendChild(img);
+        slide.appendChild(caption);
+        pista.appendChild(slide);
+
+        const punto = document.createElement('button');
+        punto.type = 'button';
+        punto.className = 'punto-slide' + (idx === 0 ? ' activo' : '');
+        punto.setAttribute('aria-label', `Ir a imagen ${idx + 1}`);
+        punto.addEventListener('click', () => irASlide(idx));
+        indicadores.appendChild(punto);
+      });
+    }
+
+    function actualizarPuntos(idx) {
+      indiceActual = idx;
+      document.querySelectorAll('.punto-slide').forEach((p, i) => {
+        p.classList.toggle('activo', i === idx);
+      });
+    }
+
+    function irASlide(idx) {
+      const total = IMAGENES_PRODUCTOS.length;
+      if (!total) return;
+      const destino = ((idx % total) + total) % total;
+      pista.scrollTo({
+        left: destino * pista.clientWidth,
+        behavior: 'smooth'
+      });
+      actualizarPuntos(destino);
+    }
+
+    pista.addEventListener('scroll', () => {
+      if (!pista.clientWidth) return;
+      const nuevoIdx = Math.round(pista.scrollLeft / pista.clientWidth);
+      if (nuevoIdx !== indiceActual && nuevoIdx >= 0 && nuevoIdx < IMAGENES_PRODUCTOS.length) {
+        actualizarPuntos(nuevoIdx);
+      }
+    });
+
+    btnPrev.addEventListener('click', () => irASlide(indiceActual - 1));
+    btnNext.addEventListener('click', () => irASlide(indiceActual + 1));
+
+    btnAbrirProductos.addEventListener('click', () => {
+      renderizarCarrusel();
+      indiceActual = 0;
+      if (typeof dialogoProductos.showModal === 'function') {
+        dialogoProductos.showModal();
+      } else {
+        dialogoProductos.setAttribute('open', '');
+      }
+      pista.scrollLeft = 0;
+    });
+
+    btnCerrarProductos.addEventListener('click', () => {
+      if (typeof dialogoProductos.close === 'function') {
+        dialogoProductos.close();
+      } else {
+        dialogoProductos.removeAttribute('open');
+      }
+    });
+
+    dialogoProductos.addEventListener('click', (e) => {
+      if (e.target === dialogoProductos) {
+        dialogoProductos.close();
+      }
     });
   </script>
 </body>
