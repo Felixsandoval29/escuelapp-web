@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EscuelApp — Centro de Descargas e Información</title>
+  <title>EscuelApp — Plataforma Educativa, Flujos y Descargas</title>
   <style>
     :root {
       --azul-oscuro: #0B2545;
@@ -14,25 +14,34 @@
       --texto: #1E293B;
       --muted: #64748B;
       --borde: #E2E8F0;
+      --verde-bg: #ECFDF5;
+      --verde-txt: #065F46;
+      --ambar-bg: #FFFBEB;
+      --ambar-txt: #92400E;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--fondo);
       color: var(--texto);
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     header {
       background: var(--azul-oscuro);
       color: var(--blanco);
       padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
     }
 
     .nav {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -76,7 +85,7 @@
     .nav-links a:hover { color: var(--dorado); }
 
     .contenedor {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 28px auto;
       padding: 0 20px;
     }
@@ -84,15 +93,16 @@
     .card {
       background: var(--blanco);
       border: 1px solid var(--borde);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 24px;
       margin-bottom: 24px;
     }
 
     h1 {
-      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      font-size: clamp(1.75rem, 3.2vw, 2.4rem);
       color: var(--azul-oscuro);
       margin-bottom: 10px;
+      line-height: 1.2;
     }
 
     h2 {
@@ -109,9 +119,33 @@
 
     p.muted { color: var(--muted); }
 
+    .badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .badge {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #EFF6FF;
+      color: var(--azul-medio);
+      border: 1px solid #DBEAFE;
+    }
+
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 16px;
       margin-top: 14px;
     }
@@ -145,7 +179,7 @@
 
     .tabs {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       margin-bottom: 16px;
     }
@@ -158,6 +192,7 @@
       color: var(--texto);
       font-weight: 600;
       cursor: pointer;
+      font-size: 0.9rem;
     }
 
     .tab-btn.activa {
@@ -168,6 +203,35 @@
 
     .tab-panel { display: none; }
     .tab-panel.activa { display: block; }
+
+    .lista-pasos {
+      padding-left: 18px;
+      margin-top: 8px;
+    }
+
+    .lista-pasos li {
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+
+    .estado-pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .listo {
+      background: var(--verde-bg);
+      color: var(--verde-txt);
+    }
+
+    .evolucion {
+      background: var(--ambar-bg);
+      color: var(--ambar-txt);
+    }
 
     .video-box {
       position: relative;
@@ -204,27 +268,132 @@
         <span>EscuelApp</span>
       </div>
       <nav class="nav-links">
-        <a href="#informacion">Información</a>
+        <a href="#arquitectura">Arquitectura</a>
+        <a href="#roles">Roles y Módulos</a>
+        <a href="#flujos">Flujos</a>
         <a href="#descargas">Descargas</a>
-        <a href="#contenido">Guías y Videos</a>
+        <a href="#guia-video">Guías y Video</a>
       </nav>
     </div>
   </header>
 
   <main class="contenedor">
-    <section id="informacion" class="card">
-      <h1>EscuelApp — Información y Centro de Descargas</h1>
+    <section class="card">
+      <h1>EscuelApp — Gestión Académica y Comunicación Escolar</h1>
       <p class="muted">
-        Aquí encuentras los instaladores oficiales de EscuelApp, guías de uso, información del sistema y videotutoriales.
+        Plataforma desarrollada en Flutter y Dart para centros educativos, con soporte en móviles y escritorio (Windows), funcionamiento sin conexión con sincronización en la nube, generación de boletines en PDF y actualizaciones automáticas.
       </p>
-      <div class="grid-2">
+      <div class="badges">
+        <span class="badge">Flutter &amp; Dart</span>
+        <span class="badge">Móvil + Escritorio Windows</span>
+        <span class="badge">Modo Offline + Firebase</span>
+        <span class="badge">Boletines PDF</span>
+        <span class="badge">4 Idiomas (ES / EN / HT / ZH)</span>
+      </div>
+    </section>
+
+    <section id="arquitectura" class="card">
+      <h2>Arquitectura y Stack Técnico</h2>
+      <div class="grid-3">
         <div class="subcard">
-          <h3>¿Qué es EscuelApp?</h3>
-          <p class="muted">Plataforma de gestión y comunicación escolar pensada para centros educativos, docentes, familias y estudiantes.</p>
+          <h3>Multiplataforma y Escritorio</h3>
+          <p class="muted">Construida con Flutter/Dart con vistas adaptativas y un espacio de trabajo de escritorio pensado para administración y dirección.</p>
         </div>
         <div class="subcard">
-          <h3>Actualizaciones automáticas</h3>
-          <p class="muted">El enlace de descarga de Android siempre apunta a la última versión publicada en GitHub Releases.</p>
+          <h3>Datos en Tiempo Real y Offline</h3>
+          <p class="muted">Combina Firebase Auth, Cloud Firestore, Storage y Messaging con almacenamiento local (Hive / preferencias) para trabajar incluso sin conexión.</p>
+        </div>
+        <div class="subcard">
+          <h3>Reportes, Idiomas y Updates</h3>
+          <p class="muted">Exporta boletines en PDF, soporta Español, Inglés, Criollo Haitiano y Chino, y comprueba nuevas versiones automáticamente.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="roles" class="card">
+      <h2>Roles y Módulos Principales</h2>
+      <div class="tabs">
+        <button class="tab-btn activa" type="button" data-rol="rol-director">Director / Admin</button>
+        <button class="tab-btn" type="button" data-rol="rol-profesor">Profesor</button>
+        <button class="tab-btn" type="button" data-rol="rol-estudiante">Estudiante</button>
+        <button class="tab-btn" type="button" data-rol="rol-padre">Padre / Tutor</button>
+        <button class="tab-btn" type="button" data-rol="rol-super">Super Admin</button>
+      </div>
+
+      <div id="rol-director" class="tab-panel activa subcard">
+        <h3>Director / Administrador Escolar</h3>
+        <p class="muted">Control institucional, gestión de personal, configuración de la escuela y años académicos, supervisión de asistencia, registro y emisión de boletines.</p>
+      </div>
+
+      <div id="rol-profesor" class="tab-panel subcard">
+        <h3>Profesor</h3>
+        <p class="muted">Gestión de cursos y secciones, pase de lista diario, registro de calificaciones y evaluación continua por periodos.</p>
+      </div>
+
+      <div id="rol-estudiante" class="tab-panel subcard">
+        <h3>Estudiante</h3>
+        <p class="muted">Consulta de horarios, calificaciones, asignaciones y registro de asistencia.</p>
+      </div>
+
+      <div id="rol-padre" class="tab-panel subcard">
+        <h3>Padre / Tutor</h3>
+        <p class="muted">Seguimiento del rendimiento académico y de la asistencia de sus hijos o representados.</p>
+      </div>
+
+      <div id="rol-super" class="tab-panel subcard">
+        <h3>Super Admin / Tech Admin</h3>
+        <p class="muted">Administración global del sistema, planes, licencias, periodos de prueba y parámetros de infraestructura.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="subcard">
+          <h3>Cursos y Secciones</h3>
+          <p class="muted">Creación y organización de asignaturas y grupos escolares.</p>
+        </div>
+        <div class="subcard">
+          <h3>Asistencia y Analíticas</h3>
+          <p class="muted">Control diario de asistencia e indicadores de rendimiento.</p>
+        </div>
+        <div class="subcard">
+          <h3>Registro y Boletines PDF</h3>
+          <p class="muted">Notas por periodo, cálculo de promedios y generación de boletines listos para imprimir o exportar.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="flujos" class="card">
+      <h2>Flujos de Trabajo Clave</h2>
+      <div class="grid-2">
+        <div class="subcard">
+          <h3>1. Acceso y Navegación</h3>
+          <ol class="lista-pasos">
+            <li>Inicio de sesión con credenciales (Usuario/PIN o correo) validando rol y centro asignado.</li>
+            <li>Acceso rápido desde la barra inferior y panel deslizable hacia arriba con módulos adicionales.</li>
+          </ol>
+        </div>
+        <div class="subcard">
+          <h3>2. Asistencia, Boletines y Actualizaciones</h3>
+          <ol class="lista-pasos">
+            <li>Registro de asistencia por sección con guardado local y sincronización con Firestore.</li>
+            <li>Generación de boletines en PDF a partir de calificaciones y asistencias.</li>
+            <li>Verificación automática de versiones en Firestore y GitHub Releases con descarga y guía de instalación.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Estado Actual del Proyecto</h2>
+      <div class="grid-2">
+        <div class="subcard">
+          <span class="estado-pill listo">Operativo</span>
+          <h3>Listo en producción</h3>
+          <p class="muted">Autenticación y roles, Firestore con caché local offline, vistas para Directores y Profesores (móvil y escritorio), boletines PDF, licencias, notificaciones, multi-idioma y orquestador de actualizaciones.</p>
+        </div>
+        <div class="subcard">
+          <span class="estado-pill evolucion">En evolución</span>
+          <h3>Mejora continua</h3>
+          <p class="muted">Optimización visual y responsiva de pantallas secundarias en equipos de gama baja, y ampliación de tableros analíticos para tutores y estudiantes.</p>
         </div>
       </div>
     </section>
@@ -234,7 +403,7 @@
       <div class="grid-2">
         <div class="subcard">
           <h3>Android (APK — Última versión)</h3>
-          <p class="muted">Descarga directa de la versión más reciente disponible.</p>
+          <p class="muted">Descarga directa de la versión más reciente disponible en GitHub Releases.</p>
           <a class="btn btn-dorado" href="https://github.com/Felixsandoval29/EscuelApp-Releases/releases/latest/download/app-release.apk">
             Descargar APK
           </a>
@@ -251,19 +420,19 @@
       </div>
     </section>
 
-    <section id="contenido" class="card">
-      <h2>Guías, Información y Videos</h2>
+    <section id="guia-video" class="card">
+      <h2>Guías y Videotutoriales</h2>
       <div class="tabs">
-        <button class="tab-btn activa" type="button" data-panel="panel-texto">Información y Guías</button>
-        <button class="tab-btn" type="button" data-panel="panel-video">Videotutoriales</button>
+        <button class="tab-btn activa" type="button" data-panel="panel-texto">Guía rápida</button>
+        <button class="tab-btn" type="button" data-panel="panel-video">Video explicativo</button>
       </div>
 
-      <div id="panel-texto" class="tab-panel activa">
-        <h3>Guía rápida de instalación</h3>
-        <p class="muted">1. Descarga el archivo desde la sección Descargas. 2. Ábrelo en tu dispositivo y sigue los pasos de instalación. 3. Inicia sesión con tus datos asignados.</p>
+      <div id="panel-texto" class="tab-panel activa subcard">
+        <h3>Primeros pasos</h3>
+        <p class="muted">1. Descarga la app desde la sección Descargas. 2. Instálala en tu dispositivo Android o equipo Windows. 3. Inicia sesión con tus credenciales asignadas.</p>
       </div>
 
-      <div id="panel-video" class="tab-panel">
+      <div id="panel-video" class="tab-panel subcard">
         <h3>Video explicativo</h3>
         <p class="muted">Reemplaza <strong>ID_DEL_VIDEO</strong> por el ID de tu video de YouTube.</p>
         <div class="video-box">
@@ -274,14 +443,23 @@
   </main>
 
   <footer>
-    EscuelApp — Sitio informativo y de descargas
+    EscuelApp — Centro de Información y Descargas
   </footer>
 
   <script>
-    document.querySelectorAll('.tab-btn').forEach((boton) => {
+    document.querySelectorAll('.tab-btn[data-rol]').forEach((boton) => {
       boton.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('activa'));
-        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('activa'));
+        document.querySelectorAll('.tab-btn[data-rol]').forEach((b) => b.classList.remove('activa'));
+        document.querySelectorAll('[id^="rol-"]').forEach((p) => p.classList.remove('activa'));
+        boton.classList.add('activa');
+        document.getElementById(boton.dataset.rol).classList.add('activa');
+      });
+    });
+
+    document.querySelectorAll('.tab-btn[data-panel]').forEach((boton) => {
+      boton.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn[data-panel]').forEach((b) => b.classList.remove('activa'));
+        document.querySelectorAll('[id^="panel-"]').forEach((p) => p.classList.remove('activa'));
         boton.classList.add('activa');
         document.getElementById(boton.dataset.panel).classList.add('activa');
       });
