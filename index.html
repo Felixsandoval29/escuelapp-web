@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EscuelApp — Centro de Descargas e Información</title>
+  <style>
+    :root {
+      --azul-oscuro: #0B2545;
+      --azul-medio: #134074;
+      --dorado: #C69214;
+      --fondo: #F4F7FB;
+      --blanco: #FFFFFF;
+      --texto: #1E293B;
+      --muted: #64748B;
+      --borde: #E2E8F0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--azul-oscuro);
+      color: var(--blanco);
+      padding: 16px 20px;
+    }
+
+    .nav {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .logo-e {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--azul-medio);
+      border: 2px solid var(--dorado);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: var(--blanco);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--blanco);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover { color: var(--dorado); }
+
+    .contenedor {
+      max-width: 1080px;
+      margin: 28px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      color: var(--azul-oscuro);
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      color: var(--azul-oscuro);
+      margin-bottom: 14px;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      color: var(--azul-oscuro);
+      margin-bottom: 6px;
+    }
+
+    p.muted { color: var(--muted); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .subcard {
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 18px;
+      background: #FAFCFF;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .btn-dorado {
+      background: var(--dorado);
+      color: var(--azul-oscuro);
+    }
+
+    .btn-azul {
+      background: var(--azul-medio);
+      color: var(--blanco);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--borde);
+      background: var(--blanco);
+      color: var(--texto);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.activa {
+      background: var(--azul-oscuro);
+      color: var(--blanco);
+      border-color: var(--azul-oscuro);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.activa { display: block; }
+
+    .video-box {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0F172A;
+      margin-top: 12px;
+    }
+
+    .video-box iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    footer {
+      background: var(--azul-oscuro);
+      color: var(--blanco);
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo-e">E</div>
+        <span>EscuelApp</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#informacion">Información</a>
+        <a href="#descargas">Descargas</a>
+        <a href="#contenido">Guías y Videos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section id="informacion" class="card">
+      <h1>EscuelApp — Información y Centro de Descargas</h1>
+      <p class="muted">
+        Aquí encuentras los instaladores oficiales de EscuelApp, guías de uso, información del sistema y videotutoriales.
+      </p>
+      <div class="grid-2">
+        <div class="subcard">
+          <h3>¿Qué es EscuelApp?</h3>
+          <p class="muted">Plataforma de gestión y comunicación escolar pensada para centros educativos, docentes, familias y estudiantes.</p>
+        </div>
+        <div class="subcard">
+          <h3>Actualizaciones automáticas</h3>
+          <p class="muted">El enlace de descarga de Android siempre apunta a la última versión publicada en GitHub Releases.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="descargas" class="card">
+      <h2>Descargas</h2>
+      <div class="grid-2">
+        <div class="subcard">
+          <h3>Android (APK — Última versión)</h3>
+          <p class="muted">Descarga directa de la versión más reciente disponible.</p>
+          <a class="btn btn-dorado" href="https://github.com/Felixsandoval29/EscuelApp-Releases/releases/latest/download/app-release.apk">
+            Descargar APK
+          </a>
+        </div>
+
+        <div class="subcard">
+          <h3>Windows (.exe)</h3>
+          <p class="muted">Cuando subas tu instalador .exe a Releases, reemplaza el enlace de este botón.</p>
+          <!-- Cambia # por el enlace directo de tu .exe -->
+          <a class="btn btn-azul" href="#">
+            Descargar instalador .exe
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contenido" class="card">
+      <h2>Guías, Información y Videos</h2>
+      <div class="tabs">
+        <button class="tab-btn activa" type="button" data-panel="panel-texto">Información y Guías</button>
+        <button class="tab-btn" type="button" data-panel="panel-video">Videotutoriales</button>
+      </div>
+
+      <div id="panel-texto" class="tab-panel activa">
+        <h3>Guía rápida de instalación</h3>
+        <p class="muted">1. Descarga el archivo desde la sección Descargas. 2. Ábrelo en tu dispositivo y sigue los pasos de instalación. 3. Inicia sesión con tus datos asignados.</p>
+      </div>
+
+      <div id="panel-video" class="tab-panel">
+        <h3>Video explicativo</h3>
+        <p class="muted">Reemplaza <strong>ID_DEL_VIDEO</strong> por el ID de tu video de YouTube.</p>
+        <div class="video-box">
+          <iframe src="https://www.youtube.com/embed/ID_DEL_VIDEO" title="Video EscuelApp" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    EscuelApp — Sitio informativo y de descargas
+  </footer>
+
+  <script>
+    document.querySelectorAll('.tab-btn').forEach((boton) => {
+      boton.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('activa'));
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('activa'));
+        boton.classList.add('activa');
+        document.getElementById(boton.dataset.panel).classList.add('activa');
+      });
+    });
+  </script>
+</body>
+</html>
