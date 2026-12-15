@@ -3,21 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EscuelApp — Plataforma Educativa, Flujos y Descargas</title>
+  <title>EscuelApp — Comunidad Escolar, Familias y Dirección</title>
   <style>
     :root {
       --azul-oscuro: #0B2545;
       --azul-medio: #134074;
       --dorado: #C69214;
+      --dorado-claro: #FEF3C7;
       --fondo: #F4F7FB;
       --blanco: #FFFFFF;
       --texto: #1E293B;
-      --muted: #64748B;
+      --muted: #526071;
       --borde: #E2E8F0;
-      --verde-bg: #ECFDF5;
-      --verde-txt: #065F46;
-      --ambar-bg: #FFFBEB;
-      --ambar-txt: #92400E;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -33,7 +30,7 @@
     header {
       background: var(--azul-oscuro);
       color: var(--blanco);
-      padding: 16px 20px;
+      padding: 15px 20px;
       position: sticky;
       top: 0;
       z-index: 20;
@@ -61,7 +58,7 @@
     .logo-e {
       width: 36px;
       height: 36px;
-      border-radius: 9px;
+      border-radius: 10px;
       background: var(--azul-medio);
       border: 2px solid var(--dorado);
       display: grid;
@@ -86,8 +83,48 @@
 
     .contenedor {
       max-width: 1120px;
-      margin: 28px auto;
+      margin: 26px auto;
       padding: 0 20px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--azul-oscuro) 0%, var(--azul-medio) 100%);
+      color: var(--blanco);
+      border-radius: 20px;
+      padding: 32px 26px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(198, 146, 20, 0.2);
+      color: #FDE68A;
+      border: 1px solid rgba(253, 230, 138, 0.45);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: #E2E8F0;
+      max-width: 720px;
+      font-size: 1.02rem;
+    }
+
+    .hero-acciones {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
     }
 
     .card {
@@ -98,77 +135,63 @@
       margin-bottom: 24px;
     }
 
-    h1 {
-      font-size: clamp(1.75rem, 3.2vw, 2.4rem);
-      color: var(--azul-oscuro);
-      margin-bottom: 10px;
-      line-height: 1.2;
-    }
-
     h2 {
-      font-size: 1.35rem;
+      font-size: 1.38rem;
       color: var(--azul-oscuro);
-      margin-bottom: 14px;
+      margin-bottom: 8px;
     }
 
     h3 {
-      font-size: 1.05rem;
+      font-size: 1.06rem;
       color: var(--azul-oscuro);
       margin-bottom: 6px;
     }
 
     p.muted { color: var(--muted); }
 
-    .badges {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 14px;
-    }
-
-    .badge {
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: #EFF6FF;
-      color: var(--azul-medio);
-      border: 1px solid #DBEAFE;
-    }
-
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 16px;
-      margin-top: 14px;
+      margin-top: 16px;
     }
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 16px;
-      margin-top: 14px;
+      margin-top: 16px;
     }
 
     .subcard {
       border: 1px solid var(--borde);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 18px;
       background: #FAFCFF;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .subcard:hover {
+      transform: translateY(-2px);
+      border-color: #CBD5E1;
     }
 
     .btn {
       display: inline-block;
-      margin-top: 12px;
-      padding: 10px 16px;
-      border-radius: 9px;
-      font-weight: 600;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 700;
       text-decoration: none;
       font-size: 0.95rem;
     }
 
     .btn-dorado {
       background: var(--dorado);
+      color: var(--azul-oscuro);
+    }
+
+    .btn-blanco {
+      background: var(--blanco);
       color: var(--azul-oscuro);
     }
 
@@ -179,20 +202,21 @@
 
     .tabs {
       display: flex;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
+      margin-top: 14px;
       margin-bottom: 16px;
     }
 
     .tab-btn {
-      padding: 8px 15px;
+      padding: 9px 16px;
       border-radius: 999px;
       border: 1px solid var(--borde);
       background: var(--blanco);
       color: var(--texto);
       font-weight: 600;
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
     }
 
     .tab-btn.activa {
@@ -204,40 +228,31 @@
     .tab-panel { display: none; }
     .tab-panel.activa { display: block; }
 
-    .lista-pasos {
-      padding-left: 18px;
-      margin-top: 8px;
+    .flujo-linea {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
     }
 
-    .lista-pasos li {
-      margin-bottom: 6px;
-      color: var(--muted);
-    }
-
-    .estado-pill {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    .listo {
-      background: var(--verde-bg);
-      color: var(--verde-txt);
-    }
-
-    .evolucion {
-      background: var(--ambar-bg);
-      color: var(--ambar-txt);
+    .paso-num {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--dorado-claro);
+      color: var(--azul-oscuro);
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin-bottom: 8px;
     }
 
     .video-box {
       position: relative;
       padding-bottom: 56.25%;
       height: 0;
-      border-radius: 10px;
+      border-radius: 12px;
       overflow: hidden;
       background: #0F172A;
       margin-top: 12px;
@@ -268,173 +283,131 @@
         <span>EscuelApp</span>
       </div>
       <nav class="nav-links">
-        <a href="#arquitectura">Arquitectura</a>
-        <a href="#roles">Roles y Módulos</a>
-        <a href="#flujos">Flujos</a>
+        <a href="#familias">Estudiantes y Padres</a>
+        <a href="#direccion">Dirección Escolar</a>
         <a href="#descargas">Descargas</a>
-        <a href="#guia-video">Guías y Video</a>
+        <a href="#guias">Guías y Videos</a>
       </nav>
     </div>
   </header>
 
   <main class="contenedor">
-    <section class="card">
-      <h1>EscuelApp — Gestión Académica y Comunicación Escolar</h1>
-      <p class="muted">
-        Plataforma desarrollada en Flutter y Dart para centros educativos, con soporte en móviles y escritorio (Windows), funcionamiento sin conexión con sincronización en la nube, generación de boletines en PDF y actualizaciones automáticas.
+    <section class="hero">
+      <span class="hero-tag">Comunidad escolar conectada</span>
+      <h1>Tu día a día escolar más claro, cerca y ordenado</h1>
+      <p>
+        Un espacio pensado para estudiantes y padres al día, y para que la dirección del centro coordine clases, asistencia y boletines sin complicaciones.
       </p>
-      <div class="badges">
-        <span class="badge">Flutter &amp; Dart</span>
-        <span class="badge">Móvil + Escritorio Windows</span>
-        <span class="badge">Modo Offline + Firebase</span>
-        <span class="badge">Boletines PDF</span>
-        <span class="badge">4 Idiomas (ES / EN / HT / ZH)</span>
+      <div class="hero-acciones">
+        <a class="btn btn-dorado" href="#descargas">Descargar EscuelApp</a>
+        <a class="btn btn-blanco" href="#familias">Ver cómo ayuda a estudiantes y padres</a>
       </div>
     </section>
 
-    <section id="arquitectura" class="card">
-      <h2>Arquitectura y Stack Técnico</h2>
-      <div class="grid-3">
-        <div class="subcard">
-          <h3>Multiplataforma y Escritorio</h3>
-          <p class="muted">Construida con Flutter/Dart con vistas adaptativas y un espacio de trabajo de escritorio pensado para administración y dirección.</p>
-        </div>
-        <div class="subcard">
-          <h3>Datos en Tiempo Real y Offline</h3>
-          <p class="muted">Combina Firebase Auth, Cloud Firestore, Storage y Messaging con almacenamiento local (Hive / preferencias) para trabajar incluso sin conexión.</p>
-        </div>
-        <div class="subcard">
-          <h3>Reportes, Idiomas y Updates</h3>
-          <p class="muted">Exporta boletines en PDF, soporta Español, Inglés, Criollo Haitiano y Chino, y comprueba nuevas versiones automáticamente.</p>
-        </div>
-      </div>
-    </section>
+    <section id="familias" class="card">
+      <h2>Para Estudiantes y Padres</h2>
+      <p class="muted">Todo lo importante de la vida escolar en un solo lugar, claro y fácil de consultar.</p>
 
-    <section id="roles" class="card">
-      <h2>Roles y Módulos Principales</h2>
       <div class="tabs">
-        <button class="tab-btn activa" type="button" data-rol="rol-director">Director / Admin</button>
-        <button class="tab-btn" type="button" data-rol="rol-profesor">Profesor</button>
-        <button class="tab-btn" type="button" data-rol="rol-estudiante">Estudiante</button>
-        <button class="tab-btn" type="button" data-rol="rol-padre">Padre / Tutor</button>
-        <button class="tab-btn" type="button" data-rol="rol-super">Super Admin</button>
+        <button class="tab-btn activa" type="button" data-perfil="perfil-estudiante">Soy Estudiante</button>
+        <button class="tab-btn" type="button" data-perfil="perfil-padre">Soy Padre / Tutor</button>
       </div>
 
-      <div id="rol-director" class="tab-panel activa subcard">
-        <h3>Director / Administrador Escolar</h3>
-        <p class="muted">Control institucional, gestión de personal, configuración de la escuela y años académicos, supervisión de asistencia, registro y emisión de boletines.</p>
+      <div id="perfil-estudiante" class="tab-panel activa subcard">
+        <h3>Lo que tienes a la mano cada día</h3>
+        <p class="muted">
+          Revisa tu horario de clases, mira tus asignaciones pendientes, consulta tus calificaciones y lleva el control de tu asistencia sin perderte ningún detalle.
+        </p>
       </div>
 
-      <div id="rol-profesor" class="tab-panel subcard">
-        <h3>Profesor</h3>
-        <p class="muted">Gestión de cursos y secciones, pase de lista diario, registro de calificaciones y evaluación continua por periodos.</p>
-      </div>
-
-      <div id="rol-estudiante" class="tab-panel subcard">
-        <h3>Estudiante</h3>
-        <p class="muted">Consulta de horarios, calificaciones, asignaciones y registro de asistencia.</p>
-      </div>
-
-      <div id="rol-padre" class="tab-panel subcard">
-        <h3>Padre / Tutor</h3>
-        <p class="muted">Seguimiento del rendimiento académico y de la asistencia de sus hijos o representados.</p>
-      </div>
-
-      <div id="rol-super" class="tab-panel subcard">
-        <h3>Super Admin / Tech Admin</h3>
-        <p class="muted">Administración global del sistema, planes, licencias, periodos de prueba y parámetros de infraestructura.</p>
+      <div id="perfil-padre" class="tab-panel subcard">
+        <h3>Acompaña el avance de tus hijos</h3>
+        <p class="muted">
+          Mantente al tanto de la asistencia diaria, revisa calificaciones y progreso escolar, y ten acceso rápido a la información académica cuando la necesites.
+        </p>
       </div>
 
       <div class="grid-3">
         <div class="subcard">
-          <h3>Cursos y Secciones</h3>
-          <p class="muted">Creación y organización de asignaturas y grupos escolares.</p>
+          <h3>Horarios y Clases</h3>
+          <p class="muted">Consulta qué toca hoy, en qué sección o curso y mantén la rutina organizada.</p>
         </div>
         <div class="subcard">
-          <h3>Asistencia y Analíticas</h3>
-          <p class="muted">Control diario de asistencia e indicadores de rendimiento.</p>
+          <h3>Tareas y Calificaciones</h3>
+          <p class="muted">Sigue asignaciones y notas por periodo para saber cómo vas en cada materia.</p>
         </div>
         <div class="subcard">
-          <h3>Registro y Boletines PDF</h3>
-          <p class="muted">Notas por periodo, cálculo de promedios y generación de boletines listos para imprimir o exportar.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="flujos" class="card">
-      <h2>Flujos de Trabajo Clave</h2>
-      <div class="grid-2">
-        <div class="subcard">
-          <h3>1. Acceso y Navegación</h3>
-          <ol class="lista-pasos">
-            <li>Inicio de sesión con credenciales (Usuario/PIN o correo) validando rol y centro asignado.</li>
-            <li>Acceso rápido desde la barra inferior y panel deslizable hacia arriba con módulos adicionales.</li>
-          </ol>
-        </div>
-        <div class="subcard">
-          <h3>2. Asistencia, Boletines y Actualizaciones</h3>
-          <ol class="lista-pasos">
-            <li>Registro de asistencia por sección con guardado local y sincronización con Firestore.</li>
-            <li>Generación de boletines en PDF a partir de calificaciones y asistencias.</li>
-            <li>Verificación automática de versiones en Firestore y GitHub Releases con descarga y guía de instalación.</li>
-          </ol>
+          <h3>Asistencia al Día</h3>
+          <p class="muted">Claridad sobre la asistencia diaria para estudiantes y tranquilidad para las familias.</p>
         </div>
       </div>
     </section>
 
-    <section class="card">
-      <h2>Estado Actual del Proyecto</h2>
-      <div class="grid-2">
+    <section id="direccion" class="card">
+      <h2>Logística para la Dirección Escolar</h2>
+      <p class="muted">Cómo fluye la operación de la escuela desde dirección hasta el aula y las familias.</p>
+
+      <div class="flujo-linea">
         <div class="subcard">
-          <span class="estado-pill listo">Operativo</span>
-          <h3>Listo en producción</h3>
-          <p class="muted">Autenticación y roles, Firestore con caché local offline, vistas para Directores y Profesores (móvil y escritorio), boletines PDF, licencias, notificaciones, multi-idioma y orquestador de actualizaciones.</p>
+          <span class="paso-num">1</span>
+          <h3>Organización del Centro</h3>
+          <p class="muted">Configuración de datos de la escuela, años académicos, cursos, secciones y asignación de docentes.</p>
         </div>
         <div class="subcard">
-          <span class="estado-pill evolucion">En evolución</span>
-          <h3>Mejora continua</h3>
-          <p class="muted">Optimización visual y responsiva de pantallas secundarias en equipos de gama baja, y ampliación de tableros analíticos para tutores y estudiantes.</p>
+          <span class="paso-num">2</span>
+          <h3>Rutina en el Aula</h3>
+          <p class="muted">Los profesores pasan lista diaria y registran calificaciones por periodo dentro de su sección asignada.</p>
+        </div>
+        <div class="subcard">
+          <span class="paso-num">3</span>
+          <h3>Seguimiento Directivo</h3>
+          <p class="muted">La dirección revisa asistencia, avances académicos y el cumplimiento de los registros escolares.</p>
+        </div>
+        <div class="subcard">
+          <span class="paso-num">4</span>
+          <h3>Boletines y Planes</h3>
+          <p class="muted">Emisión de boletines en PDF listos para entregar y gestión ordenada de planes y accesos del centro.</p>
         </div>
       </div>
     </section>
 
     <section id="descargas" class="card">
       <h2>Descargas</h2>
+      <p class="muted">Instala EscuelApp en tu teléfono Android o en el equipo de escritorio del centro.</p>
       <div class="grid-2">
         <div class="subcard">
           <h3>Android (APK — Última versión)</h3>
-          <p class="muted">Descarga directa de la versión más reciente disponible en GitHub Releases.</p>
+          <p class="muted">Ideal para estudiantes, padres, docentes y consultas rápidas desde el celular.</p>
           <a class="btn btn-dorado" href="https://github.com/Felixsandoval29/EscuelApp-Releases/releases/latest/download/app-release.apk">
-            Descargar APK
+            Descargar para Android
           </a>
         </div>
 
         <div class="subcard">
-          <h3>Windows (.exe)</h3>
-          <p class="muted">Cuando subas tu instalador .exe a Releases, reemplaza el enlace de este botón.</p>
-          <!-- Cambia # por el enlace directo de tu .exe -->
+          <h3>Escritorio Windows (.exe)</h3>
+          <p class="muted">Pensado para el trabajo administrativo y de dirección en pantalla grande. (Enlace listo para conectar tu instalador .exe).</p>
           <a class="btn btn-azul" href="#">
-            Descargar instalador .exe
+            Instalador Windows (.exe)
           </a>
         </div>
       </div>
     </section>
 
-    <section id="guia-video" class="card">
-      <h2>Guías y Videotutoriales</h2>
+    <section id="guias" class="card">
+      <h2>Guías y Videos</h2>
       <div class="tabs">
-        <button class="tab-btn activa" type="button" data-panel="panel-texto">Guía rápida</button>
-        <button class="tab-btn" type="button" data-panel="panel-video">Video explicativo</button>
+        <button class="tab-btn activa" type="button" data-vista="vista-pasos">Cómo empezar</button>
+        <button class="tab-btn" type="button" data-vista="vista-video">Video de presentación</button>
       </div>
 
-      <div id="panel-texto" class="tab-panel activa subcard">
-        <h3>Primeros pasos</h3>
-        <p class="muted">1. Descarga la app desde la sección Descargas. 2. Instálala en tu dispositivo Android o equipo Windows. 3. Inicia sesión con tus credenciales asignadas.</p>
+      <div id="vista-pasos" class="tab-panel activa subcard">
+        <h3>En 3 pasos sencillos</h3>
+        <p class="muted">1. Descarga la aplicación en tu celular o equipo. 2. Ábrela e ingresa con tu usuario, PIN o correo asignado. 3. Explora tu horario, asistencia, calificaciones o panel de dirección.</p>
       </div>
 
-      <div id="panel-video" class="tab-panel subcard">
-        <h3>Video explicativo</h3>
-        <p class="muted">Reemplaza <strong>ID_DEL_VIDEO</strong> por el ID de tu video de YouTube.</p>
+      <div id="vista-video" class="tab-panel subcard">
+        <h3>Video tutorial</h3>
+        <p class="muted">Cuando tengas tu video en YouTube, cambia <strong>ID_DEL_VIDEO</strong> por el ID real.</p>
         <div class="video-box">
           <iframe src="https://www.youtube.com/embed/ID_DEL_VIDEO" title="Video EscuelApp" allowfullscreen></iframe>
         </div>
@@ -443,25 +416,25 @@
   </main>
 
   <footer>
-    EscuelApp — Centro de Información y Descargas
+    EscuelApp — Conectando estudiantes, familias y dirección escolar
   </footer>
 
   <script>
-    document.querySelectorAll('.tab-btn[data-rol]').forEach((boton) => {
+    document.querySelectorAll('.tab-btn[data-perfil]').forEach((boton) => {
       boton.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn[data-rol]').forEach((b) => b.classList.remove('activa'));
-        document.querySelectorAll('[id^="rol-"]').forEach((p) => p.classList.remove('activa'));
+        document.querySelectorAll('.tab-btn[data-perfil]').forEach((b) => b.classList.remove('activa'));
+        document.querySelectorAll('[id^="perfil-"]').forEach((p) => p.classList.remove('activa'));
         boton.classList.add('activa');
-        document.getElementById(boton.dataset.rol).classList.add('activa');
+        document.getElementById(boton.dataset.perfil).classList.add('activa');
       });
     });
 
-    document.querySelectorAll('.tab-btn[data-panel]').forEach((boton) => {
+    document.querySelectorAll('.tab-btn[data-vista]').forEach((boton) => {
       boton.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn[data-panel]').forEach((b) => b.classList.remove('activa'));
-        document.querySelectorAll('[id^="panel-"]').forEach((p) => p.classList.remove('activa'));
+        document.querySelectorAll('.tab-btn[data-vista]').forEach((b) => b.classList.remove('activa'));
+        document.querySelectorAll('[id^="vista-"]').forEach((p) => p.classList.remove('activa'));
         boton.classList.add('activa');
-        document.getElementById(boton.dataset.panel).classList.add('activa');
+        document.getElementById(boton.dataset.vista).classList.add('activa');
       });
     });
   </script>
