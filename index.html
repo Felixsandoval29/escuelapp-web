@@ -25,6 +25,27 @@
       background: var(--fondo);
       color: var(--texto);
       line-height: 1.55;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* Logo atenuado al 30% como marca de agua en el fondo */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("logo.png");
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: min(440px, 72vw);
+      opacity: 0.30;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    header, main, footer {
+      position: relative;
+      z-index: 1;
     }
 
     header {
@@ -84,7 +105,7 @@
     }
 
     .hero {
-      background: linear-gradient(135deg, var(--azul-oscuro) 0%, var(--azul-medio) 100%);
+      background: linear-gradient(135deg, rgba(11, 37, 69, 0.95) 0%, rgba(19, 64, 116, 0.95) 100%);
       color: var(--blanco);
       border-radius: 20px;
       padding: 32px 26px;
@@ -124,7 +145,8 @@
     }
 
     .card {
-      background: var(--blanco);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(2px);
       border: 1px solid var(--borde);
       border-radius: 16px;
       padding: 24px;
@@ -163,7 +185,7 @@
       border: 1px solid var(--borde);
       border-radius: 14px;
       padding: 18px;
-      background: #FAFCFF;
+      background: rgba(250, 252, 255, 0.94);
       transition: transform 0.18s ease, border-color 0.18s ease;
     }
 
